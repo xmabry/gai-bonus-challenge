@@ -14,7 +14,7 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
+# lib/ is ignored for Python but allowed for CDK - see CDK section below
 lib64/
 parts/
 sdist/
@@ -25,6 +25,21 @@ share/python-wheels/
 .installed.cfg
 *.egg
 MANIFEST
+
+# CDK
+*.js
+!jest.config.js
+*.d.ts
+node_modules
+cdk.out
+cdk.context.json
+.cdk.staging
+package-lock.json
+# Ignore Python lib/ for packages but keep CDK lib/ for TypeScript sources
+lib/*.js
+lib/*.d.ts
+lib/**/*.js
+lib/**/*.d.ts
 
 # PyInstaller
 #  Usually these files are written by a python script from a template
@@ -205,13 +220,3 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
-
-# CDK
-*.js
-!jest.config.js
-*.d.ts
-node_modules
-cdk.out
-cdk.context.json
-.cdk.staging
-package-lock.json
